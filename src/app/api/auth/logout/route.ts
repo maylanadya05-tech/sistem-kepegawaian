@@ -1,0 +1,18 @@
+import { NextResponse } from 'next/server';
+
+export async function POST() {
+  const response = NextResponse.json({ message: 'Logout berhasil.' });
+
+  // Hapus cookie session dengan menetapkan masa berlaku yang lampau
+  response.cookies.set({
+    name: 'session',
+    value: '',
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    maxAge: 0, // Hapus langsung
+    path: '/'
+  });
+
+  return response;
+}
